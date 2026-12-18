@@ -41,7 +41,7 @@ python manage.py load_meta_terms
 ### ① 512로 선언된 필드 찾기
 
 ```bash
-grep -n "max_length=512" std_data/models.py
+grep -n "max_length=512" data/models.py
 ```
 
 정의(`definition`) 필드 둘이 걸렸습니다.
@@ -100,12 +100,12 @@ MetaClass.objects.update_or_create(
 
 원인을 알고 나니 고칠 방법이 여러 개였습니다. 각각 뭘 포기하는지 적어놓고 골랐어요.
 
-| 방법 | 장점 | 포기하는 것 | 판단 |
-|---|---|---|---|
-| ① `max_length`를 5000 등으로 늘리기 | 변경 최소 | 다음에 4,193자가 오면 또 터짐. 5000의 근거가 없음 | ✗ |
-| ② 로더에서 512자로 자르기(truncate) | 스키마 안 건드림 | **데이터 손실**. 정의가 잘린 채 서비스됨 | ✗ |
-| ③ `TextField`로 변경 | 상한 근거가 없는 필드에 상한을 없앰. 국문 필드와 타입 정렬 | PG에서 마이그레이션 필요 | **✓ 채택** |
-| ④ 로컬 DB를 PostgreSQL로 교체 | 재현 불가능 문제를 근본 해결 | 이번 장애를 지금 막지는 못함 | 별건으로 진행 |
+| 방법                                | 장점                                                       | 포기하는 것                                       | 판단          |
+| ----------------------------------- | ---------------------------------------------------------- | ------------------------------------------------- | ------------- |
+| ① `max_length`를 5000 등으로 늘리기 | 변경 최소                                                  | 다음에 4,193자가 오면 또 터짐. 5000의 근거가 없음 | ✗             |
+| ② 로더에서 512자로 자르기(truncate) | 스키마 안 건드림                                           | **데이터 손실**. 정의가 잘린 채 서비스됨          | ✗             |
+| ③ `TextField`로 변경                | 상한 근거가 없는 필드에 상한을 없앰. 국문 필드와 타입 정렬 | PG에서 마이그레이션 필요                          | **✓ 채택**    |
+| ④ 로컬 DB를 PostgreSQL로 교체       | 재현 불가능 문제를 근본 해결                               | 이번 장애를 지금 막지는 못함                      | 별건으로 진행 |
 
 ②는 잠깐 솔깃했습니다. 스키마를 안 건드리니 제일 빨라 보였거든요. 그런데 이건 **에러를 데이터 손실로 바꾸는 것**뿐입니다. 지금은 시끄럽게 실패하지만, 자르기 시작하면 조용히 틀린 데이터가 쌓여요. 표준 용어의 정의가 중간에 잘려 있으면 그걸 나중에 발견할 방법이 없습니다.
 
@@ -130,7 +130,7 @@ definition = models.TextField(null=True, blank=True)
 ```python
 class Migration(migrations.Migration):
     dependencies = [
-        ("std_data", "0016_metaclassproperty_range_class"),
+        ("data", "0016_metaclassproperty_range_class"),
     ]
 
     operations = [
@@ -150,7 +150,7 @@ class Migration(migrations.Migration):
 마이그레이션을 넣기 전에 실제로 어떤 SQL이 나가는지부터 확인했습니다. 운영 DB에 거는 변경이라 눈으로 보고 싶었어요.
 
 ```bash
-python manage.py sqlmigrate std_data 0017
+python manage.py sqlmigrate data 0017
 ```
 
 ```sql

@@ -30,7 +30,7 @@ jsTree 노드의 `id`가 `enumerate` 인덱스, 그러니까 0, 1, 2였어요. �
 ```js
 r.push(data.instance.get_node(data.selected[i]).text);
 // ...
-location.href = "/std-data/visualization/concept_graph/" + r + "/";
+location.href = "/data/visualization/concept_graph/" + r + "/";
 ```
 
 받는 쪽은 그 이름으로 뿌리를 찾았습니다.
@@ -59,7 +59,7 @@ if roots.filter(name=module).exists():
 ```js
 r.push(data.instance.get_node(data.selected[i]).id);
 // ...
-location.href = "{{ 'std-data:visualization:concept_graph_list' | url }}" + "/" + r + "/";
+location.href = "{{ 'data:visualization:concept_graph_list' | url }}" + "/" + r + "/";
 ```
 
 Django 쪽으로는 이게 처음으로 "식별자를 무엇으로 할지"를 고른 자리였습니다. 프런트에서는 key로 무엇을 쓸지 고민한 적이 많은데, 그게 서버 쪽에서는 주소와 쿼리에 같이 걸려 있다는 걸 이때 몸으로 알았어요.

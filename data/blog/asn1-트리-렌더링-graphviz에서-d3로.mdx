@@ -8,14 +8,14 @@ summary: '서버에서 graphviz로 PNG를 그려 내려주던 ASN.1 트리를 D3
 
 # ASN.1 트리, 서버 PNG 대신 D3로 그린 이유
 
-표준데이터의 **ASN.1 구조를 트리로 시각화**하는 화면이 있습니다. 원래는 서버에서 `graphviz`로 PNG를 그려 `<img>`로 내려주는 방식이었는데, 이걸 **D3.js 기반 Collapsible Tree**로 전면 전환했습니다. "왜 바꿨고, 어떻게 바꿨는지" 정리합니다.
+데이터 정의의 **ASN.1 구조를 트리로 시각화**하는 화면이 있습니다. 원래는 서버에서 `graphviz`로 PNG를 그려 `<img>`로 내려주는 방식이었는데, 이걸 **D3.js 기반 Collapsible Tree**로 전면 전환했습니다. "왜 바꿨고, 어떻게 바꿨는지" 정리합니다.
 
 ---
 
 ## 1. 기존 방식 — 서버 graphviz + PNG
 
 ```python
-# std_data/views/graphviz_utils.py (삭제됨)
+# data/views/graphviz_utils.py (삭제됨)
 from graphviz import Digraph
 
 def render_asn1_png(root_node):
@@ -41,7 +41,7 @@ def render_asn1_png(root_node):
 | **스케일링 이슈** | PNG 확대하면 픽셀이 깨짐 |
 | **텍스트 검색 불가** | PNG 속 텍스트는 Ctrl+F로 못 찾음 |
 
-특히 "노드 수가 많은 표준 데이터는 응답이 느리다" 는 피드백이 결정타였습니다.
+특히 "노드 수가 많은 데이터 정의는 응답이 느리다" 는 피드백이 결정타였습니다.
 
 ---
 
@@ -52,7 +52,7 @@ def render_asn1_png(root_node):
 ### 서버 변경 — PNG 대신 JSON 덤프
 
 ```python
-# std_data/views/dataset/std_data.py
+# data/views/dataset/data.py
 def asn1_tree_view(request, dataset_id):
     dataset = get_object_or_404(Dataset, pk=dataset_id)
     manager = Asn1Manager(dataset)
@@ -61,7 +61,7 @@ def asn1_tree_view(request, dataset_id):
         'dataset': dataset,
         'asn1_json': manager.get_json_dump(),   # 트리 JSON
     }
-    return render(request, 'std_data/std_data_asn1_tree_png.html.j2', context)
+    return render(request, 'data/data_asn1_tree_png.html.j2', context)
 ```
 
 `get_json_dump()`는 트리를 재귀적으로 직렬화합니다.

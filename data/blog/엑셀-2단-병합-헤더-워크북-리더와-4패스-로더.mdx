@@ -254,8 +254,8 @@ python manage.py load_meta_terms -p ./Metadata_Terms.xlsx
 `MetaClass` 삭제는 `DatasetMetaClass`·`DatasetMetadata`·`MetaClassInstance`로 연쇄됩니다. **재적재로는 안 돌아오는 데이터**라, 모델별 삭제 건수를 로그로 남기게 해뒀어요. `delete()`가 돌려주는 두 번째 값이 그 내역입니다.
 
 ```
-deleted std_data.MetaClassProperty=625
-deleted std_data.MetaClass=184
+deleted data.MetaClassProperty=625
+deleted data.MetaClass=184
 ...
 ```
 

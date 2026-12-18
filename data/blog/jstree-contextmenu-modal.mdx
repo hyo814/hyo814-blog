@@ -16,34 +16,34 @@ JSTree 기본 초기화에서 한 단계 더 나아가, **플러그인을 조합
 
 ```javascript
 $('#tree').jstree({
-    plugins: [
-        'checkbox',       // 노드에 체크박스 추가
-        'contextmenu',    // 우클릭 메뉴
-        'dnd',            // 드래그 앤 드롭
-        'massload',       // 대용량 데이터 지연 로딩
-        'search',         // 노드 검색
-        'sort',           // 자동 정렬
-        'state',          // 열림/닫힘 상태 저장
-        'types',          // 노드 타입별 아이콘/규칙 설정
-        'unique',         // 같은 부모 아래 중복 이름 방지
-        'wholerow',       // 행 전체 선택 영역
-        'changed',        // 변경된 노드 추적
-        'conditionalselect' // 조건부 선택 허용/차단
-    ]
-});
+  plugins: [
+    'checkbox', // 노드에 체크박스 추가
+    'contextmenu', // 우클릭 메뉴
+    'dnd', // 드래그 앤 드롭
+    'massload', // 대용량 데이터 지연 로딩
+    'search', // 노드 검색
+    'sort', // 자동 정렬
+    'state', // 열림/닫힘 상태 저장
+    'types', // 노드 타입별 아이콘/규칙 설정
+    'unique', // 같은 부모 아래 중복 이름 방지
+    'wholerow', // 행 전체 선택 영역
+    'changed', // 변경된 노드 추적
+    'conditionalselect', // 조건부 선택 허용/차단
+  ],
+})
 ```
 
-| 플러그인 | 주요 용도 |
-|----------|-----------|
-| `checkbox` | 다중 선택 체크박스 |
-| `contextmenu` | 우클릭 메뉴 커스터마이징 |
-| `dnd` | 노드 드래그로 위치 변경 |
-| `search` | 노드 텍스트 검색 |
-| `state` | 페이지 새로고침 후에도 트리 상태 유지 |
-| `types` | 노드 타입별 아이콘, 허용 자식 타입 등 규칙 |
-| `unique` | 같은 레벨에서 이름 중복 방지 |
-| `wholerow` | 클릭 영역을 행 전체로 확장 |
-| `conditionalselect` | 특정 노드 선택 비활성화 |
+| 플러그인            | 주요 용도                                  |
+| ------------------- | ------------------------------------------ |
+| `checkbox`          | 다중 선택 체크박스                         |
+| `contextmenu`       | 우클릭 메뉴 커스터마이징                   |
+| `dnd`               | 노드 드래그로 위치 변경                    |
+| `search`            | 노드 텍스트 검색                           |
+| `state`             | 페이지 새로고침 후에도 트리 상태 유지      |
+| `types`             | 노드 타입별 아이콘, 허용 자식 타입 등 규칙 |
+| `unique`            | 같은 레벨에서 이름 중복 방지               |
+| `wholerow`          | 클릭 영역을 행 전체로 확장                 |
+| `conditionalselect` | 특정 노드 선택 비활성화                    |
 
 ---
 
@@ -53,61 +53,61 @@ $('#tree').jstree({
 
 ```javascript
 $('#tree').jstree({
-    plugins: ['contextmenu'],
-    contextmenu: {
-        items: function (node) {
-            return {
-                create: {
-                    label: '추가',
-                    icon: 'fa fa-plus',
-                    action: function (data) {
-                        const inst = $.jstree.reference(data.reference);
-                        inst.create_node(node, {}, 'last', function (new_node) {
-                            inst.edit(new_node);
-                        });
-                    }
-                },
-                rename: {
-                    label: '편집',
-                    icon: 'fa fa-edit',
-                    action: function (data) {
-                        const inst = $.jstree.reference(data.reference);
-                        inst.edit(node);
-                    }
-                },
-                copy: {
-                    label: '복사',
-                    icon: 'fa fa-copy',
-                    action: function (data) {
-                        const inst = $.jstree.reference(data.reference);
-                        inst.copy(node);
-                    }
-                },
-                paste: {
-                    label: '붙여넣기',
-                    icon: 'fa fa-paste',
-                    action: function (data) {
-                        const inst = $.jstree.reference(data.reference);
-                        inst.paste(node);
-                    },
-                    // 클립보드에 항목이 있을 때만 활성화
-                    _disabled: function () {
-                        return !$.jstree.reference('#tree').can_paste();
-                    }
-                },
-                remove: {
-                    label: '삭제',
-                    icon: 'fa fa-trash',
-                    action: function (data) {
-                        const inst = $.jstree.reference(data.reference);
-                        inst.delete_node(node);
-                    },
-                    separator_before: true
-                }
-            };
-        }
-    }
-});
+  plugins: ['contextmenu'],
+  contextmenu: {
+    items: function (node) {
+      return {
+        create: {
+          label: '추가',
+          icon: 'fa fa-plus',
+          action: function (data) {
+            const inst = $.jstree.reference(data.reference)
+            inst.create_node(node, {}, 'last', function (new_node) {
+              inst.edit(new_node)
+            })
+          },
+        },
+        rename: {
+          label: '편집',
+          icon: 'fa fa-edit',
+          action: function (data) {
+            const inst = $.jstree.reference(data.reference)
+            inst.edit(node)
+          },
+        },
+        copy: {
+          label: '복사',
+          icon: 'fa fa-copy',
+          action: function (data) {
+            const inst = $.jstree.reference(data.reference)
+            inst.copy(node)
+          },
+        },
+        paste: {
+          label: '붙여넣기',
+          icon: 'fa fa-paste',
+          action: function (data) {
+            const inst = $.jstree.reference(data.reference)
+            inst.paste(node)
+          },
+          // 클립보드에 항목이 있을 때만 활성화
+          _disabled: function () {
+            return !$.jstree.reference('#tree').can_paste()
+          },
+        },
+        remove: {
+          label: '삭제',
+          icon: 'fa fa-trash',
+          action: function (data) {
+            const inst = $.jstree.reference(data.reference)
+            inst.delete_node(node)
+          },
+          separator_before: true,
+        },
+      }
+    },
+  },
+})
 ```
 
 ---
@@ -146,20 +146,20 @@ contextmenu: {
 
 ```javascript
 $('#saveEdit').on('click', function () {
-    const id = $('#modal-id').val();
-    const name = $('#modal-name').val();
+  const id = $('#modal-id').val()
+  const name = $('#modal-name').val()
 
-    $.ajax({
-        url: `/api/nodes/${id}/`,
-        method: 'PATCH',
-        data: JSON.stringify({ name }),
-        contentType: 'application/json',
-        success: function () {
-            $('#tree').jstree('rename_node', id, name);
-            $('#editModal').modal('hide');
-        }
-    });
-});
+  $.ajax({
+    url: `/api/nodes/${id}/`,
+    method: 'PATCH',
+    data: JSON.stringify({ name }),
+    contentType: 'application/json',
+    success: function () {
+      $('#tree').jstree('rename_node', id, name)
+      $('#editModal').modal('hide')
+    },
+  })
+})
 ```
 
 ---
@@ -168,22 +168,22 @@ $('#saveEdit').on('click', function () {
 
 ```javascript
 $('#tree').jstree({
-    plugins: ['dnd'],
-    // dnd 이벤트로 이동 후 서버에 반영
-});
+  plugins: ['dnd'],
+  // dnd 이벤트로 이동 후 서버에 반영
+})
 
 $('#tree').on('move_node.jstree', function (e, data) {
-    const nodeId = data.node.id;
-    const newParentId = data.parent;
-    const position = data.position;
+  const nodeId = data.node.id
+  const newParentId = data.parent
+  const position = data.position
 
-    $.ajax({
-        url: `/api/nodes/${nodeId}/move/`,
-        method: 'POST',
-        data: JSON.stringify({ parent: newParentId, position }),
-        contentType: 'application/json'
-    });
-});
+  $.ajax({
+    url: `/api/nodes/${nodeId}/move/`,
+    method: 'POST',
+    data: JSON.stringify({ parent: newParentId, position }),
+    contentType: 'application/json',
+  })
+})
 ```
 
 ---
@@ -194,22 +194,22 @@ $('#tree').on('move_node.jstree', function (e, data) {
 
 ```javascript
 $('#tree').jstree({
-    plugins: ['types'],
-    types: {
-        root: {
-            icon: 'fa fa-home',
-            valid_children: ['folder']
-        },
-        folder: {
-            icon: 'fa fa-folder',
-            valid_children: ['folder', 'file']
-        },
-        file: {
-            icon: 'fa fa-file',
-            valid_children: []  // 자식 추가 불가
-        }
-    }
-});
+  plugins: ['types'],
+  types: {
+    root: {
+      icon: 'fa fa-home',
+      valid_children: ['folder'],
+    },
+    folder: {
+      icon: 'fa fa-folder',
+      valid_children: ['folder', 'file'],
+    },
+    file: {
+      icon: 'fa fa-file',
+      valid_children: [], // 자식 추가 불가
+    },
+  },
+})
 ```
 
 ---
@@ -219,30 +219,30 @@ $('#tree').jstree({
 ```javascript
 // 노드 선택
 $('#tree').on('select_node.jstree', function (e, data) {
-    console.log(data.node.id, data.node.text);
-});
+  console.log(data.node.id, data.node.text)
+})
 
 // 노드 생성 후
 $('#tree').on('create_node.jstree', function (e, data) {
-    // 서버에 새 노드 등록
-});
+  // 서버에 새 노드 등록
+})
 
 // 노드 삭제 전
 $('#tree').on('delete_node.jstree', function (e, data) {
-    // 서버에서 삭제 요청
-});
+  // 서버에서 삭제 요청
+})
 
 // 이름 변경 후
 $('#tree').on('rename_node.jstree', function (e, data) {
-    // 서버에 이름 수정 요청
-});
+  // 서버에 이름 수정 요청
+})
 ```
 
 ---
 
 ## 실무에 붙이면서 알게 된 것
 
-위 예제들은 문법 정리에 가깝습니다. 실제 표준데이터 트리에 붙여 쓰면서 **예제 그대로 두면 안 되는 지점**이 몇 개 나왔어요.
+위 예제들은 문법 정리에 가깝습니다. 실제 데이터 정의 트리에 붙여 쓰면서 **예제 그대로 두면 안 되는 지점**이 몇 개 나왔어요.
 
 ### ① 트리는 이미 바뀌었고, 서버는 아직 모른다
 
@@ -297,8 +297,8 @@ _disabled: function () {
 
 ```javascript
 inst.create_node(node, {}, 'last', function (new_node) {
-    inst.edit(new_node);      // 이름은 이 다음에 입력받는다
-});
+  inst.edit(new_node) // 이름은 이 다음에 입력받는다
+})
 ```
 
 그런데 서버 등록을 `create_node.jstree` 이벤트에서 하면, **이름이 비어 있는 상태로 먼저 등록**됩니다. 사용자가 이름을 입력하면 그건 `rename_node.jstree`로 따로 날아가고요.
@@ -307,7 +307,7 @@ inst.create_node(node, {}, 'last', function (new_node) {
 
 ### ④ 그래서 결국 모달을 걷어냈다
 
-이 글은 *"상세 입력이 필요하면 모달을 띄우라"* 고 정리하는데, 실제 화면에서는 나중에 **모달을 걷어내고 인라인 폼으로 옮겼습니다.** 트리에서 노드를 옮겨 다니며 연속으로 편집하는 작업에는 모달이 맞지 않았거든요. 그 과정은 [모달에서 인라인 폼으로 전환한 회고](/blog/메타클래스-속성-모달에서-인라인-폼으로-전환-회고)에 따로 적었습니다.
+이 글은 _"상세 입력이 필요하면 모달을 띄우라"_ 고 정리하는데, 실제 화면에서는 나중에 **모달을 걷어내고 인라인 폼으로 옮겼습니다.** 트리에서 노드를 옮겨 다니며 연속으로 편집하는 작업에는 모달이 맞지 않았거든요. 그 과정은 [모달에서 인라인 폼으로 전환한 회고](/blog/메타클래스-속성-모달에서-인라인-폼으로-전환-회고)에 따로 적었습니다.
 
 모달이 틀린 건 아니고, **"이 작업이 얼마나 자주 반복되는가"** 에 따라 갈립니다. 단발 편집이면 모달, 연속 편집이면 인라인 쪽이 맞았어요.
 

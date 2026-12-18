@@ -17,7 +17,7 @@ summary: '속성을 편집하고 저장하면 트리 화면이 늘 첫 노드로
 ```python
 def get_success_url(self):
     return reverse_lazy(
-        "web-admin:std-data:meta_class_property_detail", kwargs={"pk": self.kwargs["pk"]}
+        "web-admin:data:meta_class_property_detail", kwargs={"pk": self.kwargs["pk"]}
     )
 ```
 
@@ -36,7 +36,7 @@ class MetaClassPropertyDetailView(StaffOnlyMixin, DetailView):
 # TODO : 메타 클래스 ID를 쿼리 파라미터로 전달
 def get_success_url(self):
     class_id = self.object.metaclass.id
-    return reverse_lazy("web-admin:std-data:meta_class_list") + f"?selected_node={class_id}"
+    return reverse_lazy("web-admin:data:meta_class_list") + f"?selected_node={class_id}"
 ```
 
 속성이 딸린 클래스의 id를 `?selected_node=`에 실어 목록으로 보냅니다. 바로 위 `TODO` 주석은 이 함수가 하는 일을 그대로 적은 건데, 할 일을 적고 나서 그 자리에서 해 버리고 주석은 안 지운 모양새예요.

@@ -8,7 +8,7 @@ summary: '홈 "데이터 현황" 타일은 198건, 그 타일을 눌러 도착�
 
 # 198건과 134건, 같은 데이터를 다르게 세던 두 화면
 
-홈 화면에는 "데이터 현황" 타일이 있습니다. 표준데이터가 몇 건인지 큰 숫자로 보여주고, 누르면 `/std-data/dataset/` 목록 화면으로 갑니다.
+홈 화면에는 "데이터 현황" 타일이 있습니다. 데이터 정의가 몇 건인지 큰 숫자로 보여주고, 누르면 `/data/dataset/` 목록 화면으로 갑니다.
 
 운영에서 이렇게 보였습니다.
 
@@ -23,17 +23,17 @@ summary: '홈 "데이터 현황" 타일은 198건, 그 타일을 눌러 도착�
 
 ```python
 @staticmethod
-def get_std_data_queryset(public_only=True):
-    """표준데이터로 세는 인스턴스 쿼리셋 — 홈 목록·건수의 공통 모집단.
+def get_data_queryset(public_only=True):
+    """데이터 정의로 세는 인스턴스 쿼리셋 — 홈 목록·건수의 공통 모집단.
 
     ⚠️ 컨테이너 클래스를 걷어내지 않는다. 홈 '데이터 현황' 타일이 목록 화면
-    (/std-data/dataset/)으로 링크하는데, 여기서 카탈로그를 빼면 66 을 누르고 69 를
-    보게 된다(2026-08-01 결정). 고르는 쪽(참조 표준데이터 선택기)만
+    (/data/dataset/)으로 링크하는데, 여기서 카탈로그를 빼면 66 을 누르고 69 를
+    보게 된다(2026-08-01 결정). 고르는 쪽(참조 데이터 정의 선택기)만
     get_reference_queryset 으로 컨테이너를 계속 뺀다 — 세는 것과 고르는 것은 다르다.
     """
 ```
 
-원칙은 맞습니다. **"세는 것"과 "고르는 것"은 다른 모집단이다.** 참조 대상으로 고를 수 있는 것(카탈로그는 그릇이라 제외)과 표준데이터로 셀 것은 같을 이유가 없죠.
+원칙은 맞습니다. **"세는 것"과 "고르는 것"은 다른 모집단이다.** 참조 대상으로 고를 수 있는 것(카탈로그는 그릇이라 제외)과 데이터 정의로 셀 것은 같을 이유가 없죠.
 
 문제는 그 다음이었습니다. 8월 3일에 목록 화면에 분류 칩(기초 자원·데이터 자원·시스템/서비스·부가 정보·미분류)을 붙이면서, 목록 뷰가 매니저에 **분류 조건을 하나 더 넘기기 시작**했습니다. 매니저가 주는 모집단은 그대로인데, 목록 뷰가 거기서 한 번 더 좁힌 겁니다.
 
@@ -52,7 +52,7 @@ def get_std_data_queryset(public_only=True):
 
 ②를 골랐습니다. 근거는 숫자가 아니라 **의미**였어요.
 
-목록이 미분류(0)·기초(1)를 빼는 데는 이유가 있습니다. 카테고리·카탈로그·기관은 **표준데이터가 참조하는 어휘**지 표준데이터 자체가 아닙니다. 그러니까 목록이 맞고, 타일이 틀렸던 겁니다. 8월 1일에는 "타일이 목록으로 링크하니까"라는 **연결 관계**만 보고 방향을 정했는데, 이번에는 "무엇을 표준데이터라고 부르는가"라는 **정의**를 보고 정했습니다.
+목록이 미분류(0)·기초(1)를 빼는 데는 이유가 있습니다. 카테고리·카탈로그·기관은 **데이터 정의가 참조하는 어휘**지 데이터 정의 자체가 아닙니다. 그러니까 목록이 맞고, 타일이 틀렸던 겁니다. 8월 1일에는 "타일이 목록으로 링크하니까"라는 **연결 관계**만 보고 방향을 정했는데, 이번에는 "무엇을 데이터 정의라고 부르는가"라는 **기준**을 보고 정했습니다.
 
 한 번 뒤집은 결정이라 주석에 날짜와 실측값을 같이 남겼습니다.
 
@@ -63,32 +63,32 @@ def _public_instance_queryset(public_only=True):
     ...
 
 @staticmethod
-def get_std_data_queryset(public_only=True):
-    """표준데이터로 세는 인스턴스 쿼리셋 — 홈 목록·건수의 공통 모집단.
+def get_data_queryset(public_only=True):
+    """데이터 정의로 세는 인스턴스 쿼리셋 — 홈 목록·건수의 공통 모집단.
 
-    ⚠️ 목록 화면(StdDataInstanceListView)과 **같은 분류 범위**여야 한다. 홈 '데이터
-    현황' 타일이 /std-data/dataset/ 으로 링크하므로, 범위가 어긋나면 198 을 누르고
+    ⚠️ 목록 화면(DataInstanceListView)과 **같은 분류 범위**여야 한다. 홈 '데이터
+    현황' 타일이 /data/dataset/ 으로 링크하므로, 범위가 어긋나면 198 을 누르고
     134 를 보게 된다(2026-08-06 실측). 목록이 칩 없는 분류(0 미분류·1 기초)를 빼는
-    이유가 여기에도 그대로 적용된다 — 카테고리·카탈로그·기관은 표준데이터가 참조하는
-    어휘지 표준데이터가 아니다.
+    이유가 여기에도 그대로 적용된다 — 카테고리·카탈로그·기관은 데이터 정의가 참조하는
+    어휘지 데이터 정의가 아니다.
     """
     return MetaClassInstanceManager._public_instance_queryset(public_only).filter(
         metaclass__class_category__in=CLASS_CATEGORY_FILTERABLE
     )
 ```
 
-그리고 참조 선택기는 **갈라져 나가는 지점을 바꿨습니다.** 전에는 `get_reference_queryset()`이 `get_std_data_queryset()` 위에 얹혀 있었는데, 그러면 이번 분류 조건이 선택기에도 딸려 갑니다. 원본(`_public_instance_queryset`)에서 직접 갈라지게 했어요.
+그리고 참조 선택기는 **갈라져 나가는 지점을 바꿨습니다.** 전에는 `get_reference_queryset()`이 `get_data_queryset()` 위에 얹혀 있었는데, 그러면 이번 분류 조건이 선택기에도 딸려 갑니다. 원본(`_public_instance_queryset`)에서 직접 갈라지게 했어요.
 
 ```python
 @staticmethod
 def get_reference_queryset(public_only=True):
-    """'참조 표준데이터' 선택 후보 — 그릇이 아니라 발행 단위만 고를 수 있어야 한다.
+    """'참조 데이터 정의' 선택 후보 — 그릇이 아니라 발행 단위만 고를 수 있어야 한다.
 
-    집계(get_std_data_queryset)의 분류 조건을 타지 않고 원본에서 갈라지는 것은
+    집계(get_data_queryset)의 분류 조건을 타지 않고 원본에서 갈라지는 것은
     의도된 차이다 — 세는 것과 고르는 것은 다르고, 분류가 아직 안 붙은 클래스도
     참조 대상으로는 고를 수 있어야 한다.
     """
-    return MetaClassInstanceManager.filter_std_data(
+    return MetaClassInstanceManager.filter_data(
         MetaClassInstanceManager._public_instance_queryset(public_only)
     )
 ```
@@ -105,7 +105,7 @@ def get_reference_queryset(public_only=True):
 def test_index_count_matches_public_list_screen(self):
     response = self.client.get(reverse("common:index"))
 
-    # 타일이 /std-data/dataset/ 로 링크하므로 컨테이너(카탈로그)까지 같이 센다
+    # 타일이 /data/dataset/ 로 링크하므로 컨테이너(카탈로그)까지 같이 센다
     self.assertEqual(response.context["active_dataset_count"], 2)
 ```
 
@@ -115,13 +115,13 @@ def test_index_count_matches_public_list_screen(self):
 
 ```python
 def test_index_count_matches_public_list_screen(self):
-    """타일이 /std-data/dataset/ 로 링크하므로, 누른 수와 도착해서 보는 수가 같아야 한다.
+    """타일이 /data/dataset/ 로 링크하므로, 누른 수와 도착해서 보는 수가 같아야 한다.
 
     기대값을 박아두지 않고 목록 화면을 실제로 조회해 비교한다 — 상수로 두면 목록 뷰가
     모집단을 좁혀도 이 테스트는 통과한다(2026-08-06 198 대 134 회귀가 그렇게 샜다).
     """
     index = self.client.get(reverse("common:index"))
-    listing = self.client.get(reverse("std-data:std_data_list"))
+    listing = self.client.get(reverse("data:data_list"))
 
     self.assertEqual(listing.status_code, 200)
     self.assertEqual(
@@ -172,15 +172,15 @@ catalog_class = MetaClass.objects.create(
 
 `prefetch_related` 안의 `queryset`에 `select_related`를 얹는 형태입니다. 프리페치는 "이 관계를 미리 당긴다"까지만 하고, 그렇게 당긴 행이 **다시 다른 테이블을 보는 것**은 막아주지 않아요. [N+1 정리 글](/blog/django-n-plus-1)에서 다뤘던 것과 같은 계열인데, 한 겹 안쪽이라 눈에 덜 띄었습니다.
 
-**표준데이터 목록 39 → 19 쿼리** (dev 실측).
+**데이터 정의 목록 39 → 19 쿼리** (dev 실측).
 
 ## 검증
 
-- `common`·`std_data` 정합 테스트 통과. 상수 단언을 제거한 뒤 목록 뷰의 분류 인자를 일부러 되돌려 **레드가 뜨는 것을 확인**하고 되돌렸습니다(테스트가 실제로 회귀를 잡는지 본 것).
+- `common`·`data` 정합 테스트 통과. 상수 단언을 제거한 뒤 목록 뷰의 분류 인자를 일부러 되돌려 **레드가 뜨는 것을 확인**하고 되돌렸습니다(테스트가 실제로 회귀를 잡는지 본 것).
 - 홈 타일 = 목록 `class_category_total` 일치, 운영 기준 134건.
 - 홈 "자주 찾는"·"최근 등록" 목록도 같은 함수를 쓰므로 함께 좁아짐 — 의도된 파급이고, 픽스처에서 카탈로그 인스턴스가 목록에서 빠지는 것으로 못박았습니다.
-- 참조 표준데이터 선택기는 분류 조건 미적용 유지 확인.
-- 표준데이터 목록 쿼리 39 → 19.
+- 참조 데이터 정의 선택기는 분류 조건 미적용 유지 확인.
+- 데이터 정의 목록 쿼리 39 → 19.
 
 ## 남은 것
 
@@ -190,6 +190,6 @@ catalog_class = MetaClass.objects.create(
 
 ## 정리
 
-8월 1일에는 링크 관계만 보고 방향을 정했다가 닷새 만에 같은 어긋남을 다시 만났고, 이번에는 무엇을 표준데이터라고 부르는가라는 정의를 기준으로 타일을 목록에 맞췄습니다. 매니저 함수의 주석만으로는 뷰가 그 뒤에 무엇을 더 좁히는지 못 막았기 때문에, 이번에는 홈 타일과 목록 총계가 같은지를 테스트로 묶었어요.
+8월 1일에는 링크 관계만 보고 방향을 정했다가 닷새 만에 같은 어긋남을 다시 만났고, 이번에는 무엇을 데이터 정의라고 부르는가를 기준으로 타일을 목록에 맞췄습니다. 매니저 함수의 주석만으로는 뷰가 그 뒤에 무엇을 더 좁히는지 못 막았기 때문에, 이번에는 홈 타일과 목록 총계가 같은지를 테스트로 묶었어요.
 
-관련 글: [표준데이터를 고정 컬럼에서 인스턴스 기반 모델로](/blog/표준데이터-고정컬럼에서-인스턴스-기반-모델로-전환) · [없는 관계를 prefetch하고 있었다](/blog/없는-관계를-prefetch하고-있었다)
+관련 글: [데이터 정의를 고정 컬럼에서 인스턴스 기반 모델로](/blog/데이터-정의-고정컬럼에서-인스턴스-기반-모델로-전환) · [없는 관계를 prefetch하고 있었다](/blog/없는-관계를-prefetch하고-있었다)

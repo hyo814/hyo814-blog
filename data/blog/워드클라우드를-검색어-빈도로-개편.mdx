@@ -169,7 +169,7 @@ context["using_sample"] = using_sample
 그런데 워드클라우드 뷰에는 **같은 파싱이 통째로 복사돼 있습니다.**
 
 ```python
-# std_data/views/visualization/wordcloud.py
+# data/views/visualization/wordcloud.py
 def _collect_search_keyword_stats():
     base_qs = PageVisit.objects.filter(url__contains="search_keyword=")
     urls = base_qs.only("url").values_list("url", flat=True)
@@ -246,7 +246,7 @@ def _collect_term_usage_stats():
 
 **남은 것 — 정직하게:**
 
-- **`std_data/views/wordcloud_utils.py`가 고아로 남아 있습니다.** 서버 PNG 렌더를 걷어냈는데 이 파일을 안 지웠어요. 지금 이 파일을 `import`하는 곳이 없습니다. `matplotlib==3.10.0`, `wordcloud==1.9.4`도 `requirements.txt`에 그대로고, `settings.py`에는 matplotlib 로거 설정 4줄이 남아 있습니다. **화면을 바꾸는 데 집중하느라 걷어낸 쪽의 뒷정리를 안 한 것**이고, 이건 다음 사람이 "아 서버에서도 그리는구나" 하고 오해할 자리입니다.
+- **`data/views/wordcloud_utils.py`가 고아로 남아 있습니다.** 서버 PNG 렌더를 걷어냈는데 이 파일을 안 지웠어요. 지금 이 파일을 `import`하는 곳이 없습니다. `matplotlib==3.10.0`, `wordcloud==1.9.4`도 `requirements.txt`에 그대로고, `settings.py`에는 matplotlib 로거 설정 4줄이 남아 있습니다. **화면을 바꾸는 데 집중하느라 걷어낸 쪽의 뒷정리를 안 한 것**이고, 이건 다음 사람이 "아 서버에서도 그리는구나" 하고 오해할 자리입니다.
 - 5절의 비율 분모 불일치.
 - 4절의 `목업` 배지 조건 누락.
 - URL 파싱 집계는 로그 건수에 선형입니다. 지금은 문제없지만 임계는 정해두지 않았어요.

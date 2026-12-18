@@ -161,7 +161,7 @@ function renderHeatmap(selector, matrix, { rows, cols }) {
         .on('click', (event, d) => {
             if (d.v === 0) return;
             // 셀 클릭 시 해당 조건의 데이터셋 목록 페이지로 이동
-            const url = `/std-data/datasets/?tag=${cols[d.j]}&meta=${rows[d.i]}`;
+            const url = `/data/datasets/?tag=${cols[d.j]}&meta=${rows[d.i]}`;
             window.location.href = url;
         });
 }
@@ -242,7 +242,7 @@ Django 템플릿 곳곳에 jQuery가 박혀 있는 환경이라, D3 스크립트
 <script>
     Viz.renderDashboard({
         container: '#chart-container',
-        apiUrl: '{{ url("std_data:api_stats") }}'
+        apiUrl: '{{ url("data:api_stats") }}'
     });
 </script>
 ```

@@ -26,7 +26,7 @@ summary: '객체 식별자 하나를 점 표기법·ASN.1·IRI·URN 네 가지�
 12월 10일에 동료가 점·ASN.1·URN 세 표기법을 모델 메서드로 넣었습니다. 저는 이틀 뒤인 12월 12일 12시 57분에 IRI를 더했어요. 30줄짜리 커밋인데 파일이 셋입니다.
 
 ```python
-# std_data/models.py
+# data/models.py
     def get_iri_notation(self):
         ancestors = list(self.get_ancestors())
         path_parts = [str(ancestor.number) for ancestor in ancestors]
@@ -35,7 +35,7 @@ summary: '객체 식별자 하나를 점 표기법·ASN.1·IRI·URN 네 가지�
 ```
 
 ```python
-# std_data/managers/oid_node_manager.py
+# data/managers/oid_node_manager.py
     @staticmethod
     def _compute_iri_notation(oid, ancestors):
         """조상 목록을 사용하여 IRI notation 계산"""
@@ -45,7 +45,7 @@ summary: '객체 식별자 하나를 점 표기법·ASN.1·IRI·URN 네 가지�
 ```
 
 ```python
-# std_data/serializers/object_identifier.py
+# data/serializers/object_identifier.py
     iri_notation = serializers.SerializerMethodField(
         help_text="OID IRI notation (예: /1/2/250/1)"
     )
@@ -111,4 +111,4 @@ summary: '객체 식별자 하나를 점 표기법·ASN.1·IRI·URN 네 가지�
 
 계산이 모델·매니저·화면 세 곳에 있는 데는 각각 이유가 있었지만, 저는 그 이유를 모른 채 따라 넣었고 상세 패널에서 IRI 한 줄이 빠진 것도 몰랐습니다. 표기법을 하나 더할 때 세 곳이 같은 결과를 내는지, 화면이 네 표기를 다 보여 주는지를 그 자리에서 확인했어야 했어요.
 
-관련 글: [django-treebeard MP_Node로 트리 구조 데이터 다루기](/blog/django-treebeard-mp-node) · [dev의 OID 번호를 운영과 같게 심었다](/blog/dev의-oid-번호를-운영과-같게-심었다) · [연결할 표준데이터가 목록에 안 보인 이유](/blog/연결할-표준데이터가-목록에-안-보인-이유)
+관련 글: [django-treebeard MP_Node로 트리 구조 데이터 다루기](/blog/django-treebeard-mp-node) · [dev의 OID 번호를 운영과 같게 심었다](/blog/dev의-oid-번호를-운영과-같게-심었다) · [연결할 데이터 정의가 목록에 안 보인 이유](/blog/연결할-데이터-정의가-목록에-안-보인-이유)

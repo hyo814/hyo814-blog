@@ -14,11 +14,11 @@ Jinja는 HTML, XML 등 텍스트 파일을 **동적으로 생성**하는 템플�
 
 ## 기본 구분자
 
-| 구분자 | 용도 |
-| --- | --- |
-| `{{ ... }}` | 변수·표현식 출력 |
+| 구분자      | 용도                  |
+| ----------- | --------------------- |
+| `{{ ... }}` | 변수·표현식 출력      |
 | `{% ... %}` | 조건문·반복문 등 로직 |
-| `{# ... #}` | 주석 (출력 안 됨) |
+| `{# ... #}` | 주석 (출력 안 됨)     |
 
 ```jinja
 {% if user.is_admin %}
@@ -36,30 +36,30 @@ Jinja는 HTML, XML 등 텍스트 파일을 **동적으로 생성**하는 템플�
 
 ## 심화 문법
 
-| 문법 | 설명 |
-| --- | --- |
-| `{% set total = price * count %}` | 변수 생성 |
-| `{% include 'header.html' %}` | 템플릿 포함 |
-| `{% extends %}` + `{% block %}` | 상속·블록 재정의 |
-| `{% macro %}` / `{% call %}` | 매크로 정의·호출 |
-| `{% import 'macros.html' as m %}` | 매크로 임포트 |
-| `{% from 'macros.html' import input %}` | 특정 매크로만 |
-| `{% with %}` | 로컬 변수 스코프 |
-| `{% autoescape %}` | 이스케이프 제어 |
-| `{% do mylist.append(3) %}` | 출력 없는 실행 |
+| 문법                                    | 설명             |
+| --------------------------------------- | ---------------- |
+| `{% set total = price * count %}`       | 변수 생성        |
+| `{% include 'header.html' %}`           | 템플릿 포함      |
+| `{% extends %}` + `{% block %}`         | 상속·블록 재정의 |
+| `{% macro %}` / `{% call %}`            | 매크로 정의·호출 |
+| `{% import 'macros.html' as m %}`       | 매크로 임포트    |
+| `{% from 'macros.html' import input %}` | 특정 매크로만    |
+| `{% with %}`                            | 로컬 변수 스코프 |
+| `{% autoescape %}`                      | 이스케이프 제어  |
+| `{% do mylist.append(3) %}`             | 출력 없는 실행   |
 
 ## 자주 쓰는 필터
 
-| 필터 | 예시 |
-| --- | --- |
-| `length` | `{{ items \| length }}` |
-| `upper` / `lower` | `{{ name \| upper }}` |
-| `replace` | `{{ s \| replace('old', 'new') }}` |
-| `default` | `{{ nickname \| default('이름 없음') }}` |
-| `truncate` | `{{ body \| truncate(30) }}` |
-| `join` | `{{ tags \| join(', ') }}` |
-| `striptags` | `{{ html \| striptags }}` |
-| `safe` | `{{ trusted_html \| safe }}` — **아래 실무 절 필독** |
+| 필터              | 예시                                                 |
+| ----------------- | ---------------------------------------------------- |
+| `length`          | `{{ items \| length }}`                              |
+| `upper` / `lower` | `{{ name \| upper }}`                                |
+| `replace`         | `{{ s \| replace('old', 'new') }}`                   |
+| `default`         | `{{ nickname \| default('이름 없음') }}`             |
+| `truncate`        | `{{ body \| truncate(30) }}`                         |
+| `join`            | `{{ tags \| join(', ') }}`                           |
+| `striptags`       | `{{ html \| striptags }}`                            |
+| `safe`            | `{{ trusted_html \| safe }}` — **아래 실무 절 필독** |
 
 ## 상속·매크로·공백 제어
 
@@ -114,7 +114,7 @@ def environment(**options):
     return env
 ```
 
-이걸 해야 템플릿에서 `{{ url('std-data:list') }}` 형태를 쓸 수 있습니다. DTL 예제를 복사해 넣으면 태그 문법부터 달라서 깨지는데(`{% url 'name' %}` vs `{{ url('name') }}`), **두 템플릿 언어가 "비슷해 보여서" 생기는 혼동**이 초기에 잦았습니다.
+이걸 해야 템플릿에서 `{{ url('data:list') }}` 형태를 쓸 수 있습니다. DTL 예제를 복사해 넣으면 태그 문법부터 달라서 깨지는데(`{% url 'name' %}` vs `{{ url('name') }}`), **두 템플릿 언어가 "비슷해 보여서" 생기는 혼동**이 초기에 잦았습니다.
 
 ### 2. `safe`는 편의 기능이 아니라 방어선 해제 스위치다
 

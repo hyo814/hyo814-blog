@@ -26,7 +26,7 @@ jsTree는 4월에 [기본 사용법을 정리](/blog/Jstree-basic)해 둔 상태
 
 ```js
 $.ajax({
-  url: "/std-data/rest-api/meta-class/" + selected.id + "/",
+  url: "/data/rest-api/meta-class/" + selected.id + "/",
 ```
 
 노드 선택은 이때도 Ajax였습니다.
@@ -61,8 +61,8 @@ function getMetaClassIdFromUrl() {
 ```html
 <script>
   window.initialTreeData = `{{ (data.core if data.core else []) | safe }}`;
-  window.metaClassListUrl = "{{ 'std-data:meta-class-property-list' | url }}";
-  window.metaListUrl = "{{ 'std-data:meta-class-list' | url }}";
+  window.metaClassListUrl = "{{ 'data:meta-class-property-list' | url }}";
+  window.metaListUrl = "{{ 'data:meta-class-list' | url }}";
 </script>
 <script defer type="text/javascript" src="{{ 'js/meta-class-tree.js' | static }}"></script>
 ```
@@ -76,7 +76,7 @@ function getMetaClassIdFromUrl() {
 if (isAdmin() && window.location.pathname.includes("/web-admin/")) {
   const currentPath = window.location.pathname;
   const currentId = currentPath.split("/").pop();
-  const newUrl = `/web-admin/std-data/meta-class/${data.node.id}`;
+  const newUrl = `/web-admin/data/meta-class/${data.node.id}`;
 
   if (currentId !== data.node.id) {
     window.location.href = newUrl;

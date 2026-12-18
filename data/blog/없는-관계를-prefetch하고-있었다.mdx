@@ -11,7 +11,7 @@ summary: '카탈로그 PNG 다운로드가 500을 뱉어서 들어갔는데, 원
 카탈로그 화면에서 PNG 다운로드 버튼이 500을 뱉는다는 얘기를 들었습니다. 이미지 렌더링 쪽이겠거니 하고 들어갔는데, 범인은 **성능 최적화라는 이름을 달고 있던 `prefetch_related` 인자 한 개**였어요.
 
 ```python
-# std_data/managers/catalog_manager.py
+# data/managers/catalog_manager.py
 queryset = self.catalog.datasets.prefetch_related(
     "concepts", "concepts__scheme", "tags", "metadata"   # ← 이 하나
 ).select_related("creator", "owner_organization")
@@ -68,7 +68,7 @@ class DatasetMetadata(models.Model):
 with connection.schema_editor() as se:
     se.create_model(Dataset)
     se.create_model(DatasetMetadata)
-Dataset.objects.create(title="ITS 표준 데이터셋")
+Dataset.objects.create(title="ITS 데이터 정의 세트")
 
 qs = Dataset.objects.prefetch_related("metadata")   # 여기선 아무 일도 안 일어난다
 print("선언 통과:", qs.query.model.__name__)
@@ -108,10 +108,10 @@ def catalog_to_png(self, catalog, request, active_only=False):
 이걸 확인하는 데엔 grep 한 줄이면 충분했습니다.
 
 ```bash
-$ grep -rn "get_datasets(" std_data/ --include="*.py"
-std_data/rdf_factory.py:1060:        datasets = manager.get_datasets(active_only=active_only)
-std_data/rdf_factory.py:1730:        datasets = manager.get_datasets(active_only=active_only)
-std_data/rdf_factory.py:1813:        datasets = manager.get_datasets(active_only=active_only)
+$ grep -rn "get_datasets(" data/ --include="*.py"
+data/rdf_factory.py:1060:        datasets = manager.get_datasets(active_only=active_only)
+data/rdf_factory.py:1730:        datasets = manager.get_datasets(active_only=active_only)
+data/rdf_factory.py:1813:        datasets = manager.get_datasets(active_only=active_only)
 ...
 ```
 
@@ -133,11 +133,11 @@ std_data/rdf_factory.py:1813:        datasets = manager.get_datasets(active_only
 ③을 고른 근거는 감이 아니라 **소비처를 읽은 결과**입니다.
 
 ```bash
-$ grep -rn "metadata_created\|metadata_modified" std_data/rdf_factory.py
-std_data/rdf_factory.py:339:            Literal(dataset.metadata_created, datatype=XSD.date),
-std_data/rdf_factory.py:345:            Literal(dataset.metadata_modified, datatype=XSD.date),
-std_data/rdf_factory.py:469:            Literal(dataset.metadata_created, datatype=XSD.date),
-std_data/rdf_factory.py:475:            Literal(dataset.metadata_modified, datatype=XSD.date),
+$ grep -rn "metadata_created\|metadata_modified" data/rdf_factory.py
+data/rdf_factory.py:339:            Literal(dataset.metadata_created, datatype=XSD.date),
+data/rdf_factory.py:345:            Literal(dataset.metadata_modified, datatype=XSD.date),
+data/rdf_factory.py:469:            Literal(dataset.metadata_created, datatype=XSD.date),
+data/rdf_factory.py:475:            Literal(dataset.metadata_modified, datatype=XSD.date),
 ```
 
 `graph_from_dataset()`이 실제로 읽는 건 **관계가 아니라 같은 테이블의 날짜 필드 두 개**였습니다. 필드는 이미 행에 실려 오니 prefetch할 대상이 아니에요. 옆 동네 `DatasetManager`의 같은 메서드도 `concepts`, `tags`만 prefetch하고 있었고요.
@@ -233,7 +233,7 @@ AST는 따옴표 종류도, 줄바꿈도, 백슬래시도 신경 쓰지 않습�
 | RDF/XML·N3·JSON·PNG 4개 엔드포인트 | 전부 200 |
 | PNG 응답 바이트 | 매직넘버 `\x89PNG` 확인 (200인데 빈 파일인 경우 배제) |
 | `test_catalog_manager` | 10건 통과 |
-| `std_data` 전체 테스트 | 190건 통과 |
+| `data` 전체 테스트 | 190건 통과 |
 | AST 전수 대조 | 문자열 인자 478건 / 잔여 0건 |
 
 200만 보고 넘어가지 않은 이유는, 다운로드 뷰는 예외를 잡아 빈 응답을 돌려줘도 200이 나올 수 있어서입니다. **파일을 돌려주는 엔드포인트는 상태 코드가 아니라 바이트를 확인해야** 해요.
@@ -255,4 +255,4 @@ AST는 따옴표 종류도, 줄바꿈도, 백슬래시도 신경 쓰지 않습�
 - **표기가 흔들리는 코드는 grep으로 다 못 찾는다.** 구조를 봐야 하면 AST를 쓴다. 20줄이면 된다.
 - **파일을 주는 엔드포인트는 200이 아니라 바이트로 검증한다.**
 
-관련 글: [Django N+1 문제와 해결](/blog/django-n-plus-1) · [표준데이터를 고정 컬럼에서 인스턴스 기반 모델로 전환한 기록](/blog/표준데이터-고정컬럼에서-인스턴스-기반-모델로-전환)
+관련 글: [Django N+1 문제와 해결](/blog/django-n-plus-1) · [데이터 정의를 고정 컬럼에서 인스턴스 기반 모델로 전환한 기록](/blog/데이터-정의-고정컬럼에서-인스턴스-기반-모델로-전환)

@@ -14,12 +14,12 @@ Django **Formset**은 동일한 폼을 한 페이지에서 여러 개 편집할 
 
 ## Formset vs Inline Formset
 
-| 구분 | Formset | Inline Formset |
-|------|---------|----------------|
-| 관계 | 독립적인 여러 객체 | 부모-자식 FK 관계 |
-| 팩토리 | `modelformset_factory` | `inlineformset_factory` |
-| FK 연결 | 수동으로 설정 | 부모 instance 전달 시 자동 |
-| 사용 예 | 태그 일괄 등록 | 주문-상품 항목, 게시글-첨부파일 |
+| 구분    | Formset                | Inline Formset                  |
+| ------- | ---------------------- | ------------------------------- |
+| 관계    | 독립적인 여러 객체     | 부모-자식 FK 관계               |
+| 팩토리  | `modelformset_factory` | `inlineformset_factory`         |
+| FK 연결 | 수동으로 설정          | 부모 instance 전달 시 자동      |
+| 사용 예 | 태그 일괄 등록         | 주문-상품 항목, 게시글-첨부파일 |
 
 ---
 
@@ -115,15 +115,15 @@ def dataset_edit(request, pk):
 
 ## 주요 옵션 정리
 
-| 옵션 | 설명 | 기본값 |
-|------|------|--------|
-| `extra` | 추가 빈 폼 개수 | 1 |
-| `max_num` | 최대 폼 개수 | 제한 없음 |
-| `min_num` | 최소 폼 개수 | 0 |
-| `can_delete` | 삭제 체크박스 포함 | `False` |
-| `can_order` | 순서 변경 필드 포함 | `False` |
-| `fields` | 포함할 필드 목록 | 모든 필드 |
-| `exclude` | 제외할 필드 목록 | — |
+| 옵션         | 설명                | 기본값    |
+| ------------ | ------------------- | --------- |
+| `extra`      | 추가 빈 폼 개수     | 1         |
+| `max_num`    | 최대 폼 개수        | 제한 없음 |
+| `min_num`    | 최소 폼 개수        | 0         |
+| `can_delete` | 삭제 체크박스 포함  | `False`   |
+| `can_order`  | 순서 변경 필드 포함 | `False`   |
+| `fields`     | 포함할 필드 목록    | 모든 필드 |
+| `exclude`    | 제외할 필드 목록    | —         |
 
 ---
 
@@ -132,16 +132,16 @@ def dataset_edit(request, pk):
 기본 Formset은 서버에서 렌더링된 폼 수가 고정됩니다. 사용자가 버튼으로 폼을 동적으로 추가하려면 `TOTAL_FORM_COUNT`를 JavaScript로 업데이트해야 합니다.
 
 ```javascript
-let formCount = parseInt(document.getElementById('id_form-TOTAL_FORMS').value);
+let formCount = parseInt(document.getElementById('id_form-TOTAL_FORMS').value)
 
 document.getElementById('add-form').addEventListener('click', function () {
-    const newForm = document.querySelector('.form-row').cloneNode(true);
-    // 인덱스 교체
-    newForm.innerHTML = newForm.innerHTML.replace(/form-\d+/g, `form-${formCount}`);
-    document.getElementById('formset-container').appendChild(newForm);
-    formCount++;
-    document.getElementById('id_form-TOTAL_FORMS').value = formCount;
-});
+  const newForm = document.querySelector('.form-row').cloneNode(true)
+  // 인덱스 교체
+  newForm.innerHTML = newForm.innerHTML.replace(/form-\d+/g, `form-${formCount}`)
+  document.getElementById('formset-container').appendChild(newForm)
+  formCount++
+  document.getElementById('id_form-TOTAL_FORMS').value = formCount
+})
 ```
 
 라이브러리를 쓰고 싶다면 [django-fancy-formset](https://github.com/radiac/django-fancy-formset)이나 [django-crispy-forms](https://github.com/django-crispy-forms/django-crispy-forms)를 활용할 수 있습니다.
@@ -150,7 +150,7 @@ document.getElementById('add-form').addEventListener('click', function () {
 
 ## 실무에 붙이면서 고친 것들
 
-위 예제를 실제 화면(표준데이터 부가정보 입력)에 쓰면서 세 군데를 고쳤습니다.
+위 예제를 실제 화면(데이터 정의 부가정보 입력)에 쓰면서 세 군데를 고쳤습니다.
 
 ### ① `commit=False`를 쓰면 삭제가 동작하지 않는다
 
@@ -177,7 +177,7 @@ for obj in formset.deleted_objects:   # ← 이게 빠져 있었다
 formset.save_m2m()
 ```
 
-그리고 하나 더 — **`obj.dataset = dataset`은 애초에 필요 없습니다.** 바로 위에서 *"`instance=dataset`을 전달하면 FK가 자동으로 연결된다"* 고 써놓고 코드에서는 수동으로 다시 넣고 있었어요. 글 안에서 설명과 코드가 어긋난 셈입니다.
+그리고 하나 더 — **`obj.dataset = dataset`은 애초에 필요 없습니다.** 바로 위에서 _"`instance=dataset`을 전달하면 FK가 자동으로 연결된다"_ 고 써놓고 코드에서는 수동으로 다시 넣고 있었어요. 글 안에서 설명과 코드가 어긋난 셈입니다.
 
 `commit=False`가 필요한 이유(저장 전에 뭔가 손대야 함)가 없다면 **그냥 `formset.save()` 한 줄**이 맞습니다. 그러면 삭제도 알아서 처리돼요.
 
@@ -186,8 +186,8 @@ formset.save_m2m()
 예제의 JS는 첫 번째 행을 복제합니다.
 
 ```javascript
-const newForm = document.querySelector('.form-row').cloneNode(true);
-newForm.innerHTML = newForm.innerHTML.replace(/form-\d+/g, `form-${formCount}`);
+const newForm = document.querySelector('.form-row').cloneNode(true)
+newForm.innerHTML = newForm.innerHTML.replace(/form-\d+/g, `form-${formCount}`)
 ```
 
 두 가지가 문제입니다. **첫 행에 이미 입력된 값이 같이 복제**되고(빈 폼이 아니라 복사본), `innerHTML`을 문자열로 갈아끼우니 **그 안의 이벤트 리스너가 전부 날아갑니다.**
@@ -201,15 +201,13 @@ Django가 이걸 위한 빈 폼을 제공합니다. `formset.empty_form`은 인�
 ```
 
 ```javascript
-const total = document.getElementById('id_form-TOTAL_FORMS');
+const total = document.getElementById('id_form-TOTAL_FORMS')
 document.getElementById('add-form').addEventListener('click', function () {
-    const index = parseInt(total.value, 10);
-    const html = document.getElementById('empty-form').innerHTML
-                   .replace(/__prefix__/g, index);
-    document.getElementById('formset-container')
-            .insertAdjacentHTML('beforeend', html);
-    total.value = index + 1;
-});
+  const index = parseInt(total.value, 10)
+  const html = document.getElementById('empty-form').innerHTML.replace(/__prefix__/g, index)
+  document.getElementById('formset-container').insertAdjacentHTML('beforeend', html)
+  total.value = index + 1
+})
 ```
 
 **빈 폼의 정의를 서버가 갖고 있게** 두는 게 핵심입니다. 필드가 추가돼도 JS를 안 고쳐도 되고요.
@@ -218,7 +216,7 @@ document.getElementById('add-form').addEventListener('click', function () {
 
 처음에 `extra=3`으로 뒀습니다. 예제들이 대체로 그렇게 쓰기도 하고, 넉넉하면 편할 거라 생각했어요.
 
-실제로는 반대였습니다. **대부분의 사용자가 한 건만 입력**하는데 빈 행 세 개가 먼저 보이니 *"세 개를 다 채워야 하나"* 로 읽혔습니다. 화면도 그만큼 길어지고요.
+실제로는 반대였습니다. **대부분의 사용자가 한 건만 입력**하는데 빈 행 세 개가 먼저 보이니 _"세 개를 다 채워야 하나"_ 로 읽혔습니다. 화면도 그만큼 길어지고요.
 
 `extra=1`로 줄이고 "행 추가" 버튼을 두는 쪽으로 바꿨습니다. **빈 칸을 미리 깔아두는 것과 필요할 때 늘리는 것은 사용자에게 다른 메시지**를 줍니다. 전자는 요구고 후자는 선택이에요.
 

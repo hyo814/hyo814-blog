@@ -69,8 +69,8 @@ const URL_FIXES = {
   "/web-admin/system/survey/": "/web-admin/survey/responses/",
   "/web-admin/workflow/post-qualify/": "/web-admin/workflow/wf-dataset/post-qual/",
   // 분류체계 다운로드는 admin 라우트가 없어 공개 라우트만 존재
-  "/web-admin/std-data/scheme/<int:pk>/download_rdf":
-    "/std-data/scheme/<int:pk>/download_rdf",
+  "/web-admin/data/scheme/<int:pk>/download_rdf":
+    "/data/scheme/<int:pk>/download_rdf",
   ...
 };
 ```
@@ -94,9 +94,9 @@ const URL_FIXES = {
 ```js
 // 문서의 <int:pk> 를 초기 적재 데이터의 실존 pk 로 치환 (긴 prefix 우선 매칭)
 const KNOWN_PKS = [
-  ["/web-admin/std-data/meta-class-property", 1],
-  ["/web-admin/std-data/meta-class", 35],
-  ["/web-admin/std-data/concept", 34],
+  ["/web-admin/data/meta-class-property", 1],
+  ["/web-admin/data/meta-class", 35],
+  ["/web-admin/data/concept", 34],
   ...
 ];
 ```
@@ -144,7 +144,7 @@ test(title, async ({ page }) => {
 ```js
 // 현행 라우팅에 대응 화면이 없거나 대상 데이터가 없어 자동 확인 불가한 항목
 const DOC_OUTDATED = {
-  "/std-data/semantic-search/": "라우트 없음 — 의미 기반 검색 미배포/제거",
+  "/data/semantic-search/": "라우트 없음 — 의미 기반 검색 미배포/제거",
   "/workflow/dataset/add": "통합 신청 화면으로 개편 — 구 URL 폐기",
   "/web-admin/system/survey/<int:pk>": "설문 응답 데이터 0건 — 수동 확인",
   ...
