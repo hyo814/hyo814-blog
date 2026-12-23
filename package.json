@@ -69,7 +69,12 @@
     "toml": "^5.0.1",
     "katex": "^0.18.2",
     "micromatch@4.0.5": "^4.0.8",
-    "postcss-selector-parser@6.0.10": "^6.1.5"
+    "postcss-selector-parser@6.0.10": "^6.1.5",
+    "zod": "^4.6.6",
+    "@opentelemetry/core": "^2.12.2",
+    "@opentelemetry/sdk-trace-base": "^2.12.2",
+    "@opentelemetry/sdk-trace-node": "^2.12.2",
+    "@opentelemetry/exporter-trace-otlp-grpc": "^0.223.3"
   },
   "lint-staged": {
     "*.+(js|jsx|ts|tsx)": [
