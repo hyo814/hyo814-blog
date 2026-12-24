@@ -11,11 +11,22 @@ interface PostData {
 }
 
 export async function POST(request: NextRequest) {
+  // 로컬 글쓰기 전용. 로그인 확인이 없으므로 운영 빌드에서는 404로 응답한다
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  }
+
   // @ts-ignore
   const { title, date, tags, summary, content }: PostData = await request.json()
   const formattedTags = tags.join(', ')
   const fileName = title.toLowerCase().split(' ').join('-') + '.mdx'
-  const filePath = path.join(process.cwd(), 'data/blog', fileName)
+  const blogDir = path.join(process.cwd(), 'data/blog')
+  const filePath = path.join(blogDir, fileName)
+
+  // 제목에 ../가 있어도 data/blog 밖에는 저장하지 않는다
+  if (!filePath.startsWith(blogDir + path.sep)) {
+    return NextResponse.json({ error: 'Invalid title' }, { status: 400 })
+  }
 
   const fileContent = `---
 title: ${title}
