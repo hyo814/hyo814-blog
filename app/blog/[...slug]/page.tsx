@@ -138,7 +138,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        // 제목이나 요약에 </script>가 있어도 이 태그가 거기서 끝나지 않게 한다
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Layout content={mainContent} authorDetails={authorDetails} next={next} prev={prev}>
         <MDXLayoutRenderer code={post.body.code} components={postComponents} toc={post.toc} />

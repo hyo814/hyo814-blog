@@ -30,7 +30,9 @@ export default function NewPostForm() {
       alert('Post saved successfully!')
       await router.push('/')
     } else {
-      alert('Failed to save post.')
+      // 개발 서버가 JSON 대신 오류 화면을 보낼 때도 있다
+      const { error } = await response.json().catch(() => ({ error: `HTTP ${response.status}` }))
+      alert(`Failed to save post. ${error}`)
     }
   }
   return (
