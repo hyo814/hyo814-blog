@@ -47,6 +47,7 @@ title: ${JSON.stringify(title)}
 date: '${date}'
 tags: ${JSON.stringify(tags.filter(Boolean))}
 draft: false
+markdown: true
 summary: ${JSON.stringify(summary)}
 ---
 

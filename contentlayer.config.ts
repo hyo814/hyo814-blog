@@ -1,10 +1,13 @@
 import { defineDocumentType, ComputedFields, makeSource } from 'contentlayer2/source-files'
 import { writeFileSync } from 'fs'
+import matter from 'gray-matter'
 import readingTime from 'reading-time'
 import { slug } from 'github-slugger'
 import path from 'path'
 import { fromHtmlIsomorphic } from 'hast-util-from-html-isomorphic'
 // Remark packages
+import { remark } from 'remark'
+import { visit } from 'unist-util-visit'
 import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import { remarkAlert } from 'remark-github-blockquote-alert'
@@ -12,6 +15,7 @@ import {
   remarkExtractFrontmatter,
   remarkCodeTitles,
   remarkImgToJsx,
+  remarkTocHeadings,
   extractTocHeadings,
 } from 'pliny/mdx-plugins/index.js'
 // Rehype packages
@@ -40,6 +44,37 @@ const icon = fromHtmlIsomorphic(
   { fragment: true }
 )
 
+// 글쓰기 화면이 저장한 글에는 markdown: true가 붙고, 그런 글은 MDX가 아니라 일반 마크다운으로 읽는다.
+// MDX는 코드 밖의 <와 {를 JSX로 읽어서, List<String>이나 { a: 1 }을 적으면 글이 목록에서 빠지고 빌드가
+// 실패한다. 글에 태그나 컴포넌트를 쓰려면 파일에서 markdown: true 줄을 지우고, 코드 밖에서 글자로 보일
+// <와 { 앞에는 \를 붙인다
+const plainMarkdown = remark()
+  // HTML 태그도 적은 글자 그대로 보여 준다
+  .data('micromarkExtensions', [{ disable: { null: ['htmlFlow', 'htmlText'] } }])
+  .use(remarkGfm)
+  .use(remarkMath)
+  .use(remarkKeepAngleBrackets)
+
+// 마크다운은 <int:pk>나 <user@host>도 주소로 보고 <>를 뺀 링크로 만든다. 웹 주소나 메일이 아니면 되돌린다
+function remarkKeepAngleBrackets() {
+  return (tree, file) =>
+    visit(tree, 'link', (node, index, parent) => {
+      // remark-gfm이 나중에 찾아 링크로 만든 주소에는 위치가 없다. 이런 링크는 <>를 떼지 않으니 그대로 둔다
+      if (!node.position || /^(https?:\/\/|mailto:.+@.+\.[a-z])/i.test(node.url)) return
+      const typed = String(file).slice(node.position.start.offset, node.position.end.offset)
+      if (typed.startsWith('<')) parent.children[index!] = { type: 'text', value: typed }
+    })
+}
+
+function remarkPlainMarkdown() {
+  const parseMdx = this.parser
+  this.parser = (text, file) => {
+    const { data, content } = matter(text)
+    if (!data.markdown) return parseMdx(text, file)
+    return plainMarkdown.runSync(plainMarkdown.parse(content), content)
+  }
+}
+
 const computedFields: ComputedFields = {
   readingTime: { type: 'json', resolve: (doc) => readingTime(doc.body.raw) },
   slug: {
@@ -54,7 +89,14 @@ const computedFields: ComputedFields = {
     type: 'string',
     resolve: (doc) => doc._raw.sourceFilePath,
   },
-  toc: { type: 'string', resolve: (doc) => extractTocHeadings(doc.body.raw) },
+  toc: {
+    type: 'string',
+    // extractTocHeadings는 HTML을 읽어서, 닫지 않은 <script>를 글자로 적으면 그 뒤 제목을 빠뜨린다
+    resolve: (doc) =>
+      doc.markdown
+        ? plainMarkdown().use(remarkTocHeadings).processSync(doc.body.raw).data.toc
+        : extractTocHeadings(doc.body.raw),
+  },
 }
 
 /**
@@ -100,6 +142,7 @@ export const Blog = defineDocumentType(() => ({
     tags: { type: 'list', of: { type: 'string' }, default: [] },
     lastmod: { type: 'date' },
     draft: { type: 'boolean' },
+    markdown: { type: 'boolean' },
     summary: { type: 'string' },
     images: { type: 'json' },
     authors: { type: 'list', of: { type: 'string' } },
@@ -149,6 +192,7 @@ export default makeSource({
   mdx: {
     cwd: process.cwd(),
     remarkPlugins: [
+      remarkPlainMarkdown,
       remarkExtractFrontmatter,
       remarkGfm,
       remarkCodeTitles,
